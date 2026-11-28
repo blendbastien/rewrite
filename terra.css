@@ -538,3 +538,7 @@
 .ct-cut footer { display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
 .ct-cut footer .ct-b { padding: 8px 14px; }
 .ct-cut .prog { color: var(--ct-gold); font-weight: 600; }
+.ct-st-bg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center; padding-top: 8px; border-top: 1px solid var(--ct-bd); }
+.ct-st-bg span { grid-column: 1 / -1; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ct-gold); }
+.ct-st-bg .ct-b { justify-content: center; padding: 7px 6px; }
+.ct-st-bg select { width: 100%; min-width: 0; }
