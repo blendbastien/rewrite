@@ -627,3 +627,45 @@
 .ct-more .pl { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ffd34d; padding: 6px 10px 4px; font-weight: 700; }
 .ct-more hr { border: none; border-top: 1px solid #3a3d4c; margin: 4px 6px; height: 0; width: auto; }
 .ct-more .it small { color: #c9ccda; font-size: 11px; font-weight: 600; flex: none; }
+
+/* ═════════ 3.5 — le panneau en quatre entrées (Composer, Régions, Apparence, Carte), la scène, la fiche à bannière ═════════ */
+.ct-menu.t4:not(.closed) { width: 332px; }
+.ct-menu.t4:not(.closed) > header { display: grid; grid-template-columns: 34px repeat(4, 1fr); gap: 4px; padding: 6px; align-items: stretch; }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtoggle"] { display: grid; place-items: center; border-radius: 9px; padding: 0; }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtab"] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px 2px 7px; border-radius: 10px; border: 1px solid transparent; font-size: 11.5px; font-weight: 700; color: #c9ccda; background: #ffffff0a; cursor: pointer; }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtab"] > :first-child { font-size: 16px; color: var(--ct-gold); }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtab"]:hover { color: #fff; background: #ffffff16; }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtab"].on { background: linear-gradient(#ffe08a, #ffc54a); color: #1a1408; border-color: #ffe08a; box-shadow: none; }
+.ct-menu.t4:not(.closed) > header > a[data-a="mtab"].on > :first-child { color: #1a1408; }
+.ct-sc { display: flex; flex-direction: column; gap: 9px; }
+.ct-sc > .ln { margin-top: 4px; color: #ffd34d; }
+.ct-big { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ct-big a { display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 10px; border-radius: 10px; background: #23252e; border: 1px solid #3d4050; color: #fff; cursor: pointer; }
+.ct-big a > :first-child { grid-row: 1 / 3; font-size: 18px; color: var(--ct-gold); text-align: center; }
+.ct-big a b { font-size: 13px; font-weight: 700; } .ct-big a small { font-size: 11px; color: #c9ccda; }
+.ct-big a:hover { border-color: var(--ct-gold); background: #2c2e39; } .ct-big a.on { background: #ff8a3d33; border-color: #ff8a3d; }
+.ct-sc .ct-tb { padding: 7px 8px; border-radius: 8px; } .ct-sc .ct-tb.on { background: #ff8a3d33; border-color: #ff8a3d; }
+.ct-sc-opt { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 12.5px; font-weight: 600; color: #e9eaf2; } .ct-sc-opt.chk { display: flex; gap: 8px; align-items: center; }
+.ct-sc-opt input[type="range"], .ct-sc-opt input[type="password"] { width: 100%; } .ct-sc-opt input[type="password"] { height: 30px; background: #111217 !important; border: 1px solid var(--ct-bd) !important; color: #fff !important; border-radius: 6px !important; padding: 0 8px !important; }
+.ct-sc-row { display: flex; gap: 6px; align-items: center; } .ct-sc-row select { flex: 1; min-width: 0; height: 30px; }
+.ct-sc-wide { display: flex !important; justify-content: center; padding: 9px 8px !important; border-radius: 8px !important; } .ct-sc-wide.off { opacity: .45; pointer-events: none; }
+.ct-fold { border: 1px solid #3a3d4c; border-radius: 10px; overflow: hidden; }
+.ct-fold > a { display: flex; align-items: center; gap: 9px; padding: 10px 11px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; background: #23252e; } .ct-fold > a > :first-child { width: 12px; font-size: 11px; color: var(--ct-gold); }
+.ct-fold > a:hover { background: #2c2e39; } .ct-fold .fb { padding: 10px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #3a3d4c; }
+.ct-st-opts.one { grid-template-columns: 1fr auto; align-items: center; } .ct-st-opts.one select { width: 100%; min-width: 0; height: 28px; }
+.ct-sc .ct-st-ex { border-top: none; padding-top: 0; }
+
+/* fiche : bannière, pastilles, spécificités, illustration */
+.ct-fban { height: 132px; margin: -14px -14px 12px; background: #111217 center / cover no-repeat; border-bottom: 1px solid #ffcf5a59; -webkit-mask-image: linear-gradient(#000 70%, #0009); mask-image: linear-gradient(#000 70%, #0009); }
+.ct-fchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.ct-fchips span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #ffffff12; border: 1px solid #4a4d5e; font-size: 12.5px; font-weight: 600; color: #fff; } .ct-fchips span > :first-child { color: var(--ct-gold); }
+.ct-fspec { margin: 8px 0 4px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.ct-fspec li { position: relative; padding-left: 16px; font-size: 13.5px; line-height: 1.4; color: #f0f1f5; } .ct-fspec li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 6px; height: 6px; transform: rotate(45deg); background: var(--ct-gold); }
+.ct-fill { display: block; margin: 10px 0 4px; border-radius: 10px; overflow: hidden; border: 1px solid #4a4d5e; cursor: zoom-in; } .ct-fill img { display: block; width: 100%; max-height: 240px; object-fit: cover; } .ct-fill:hover { border-color: var(--ct-gold); }
+.ct-zoom { position: absolute; inset: 0; z-index: 200; display: grid; place-items: center; background: #05060be6; cursor: zoom-out; padding: 24px; } .ct-zoom img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px #000; }
+.ct-form textarea[data-f="spec"] { width: 100%; resize: vertical; background: #111217; color: #fff; border: 1px solid var(--ct-bd); border-radius: 5px; padding: 6px 8px; font: inherit; }
+/* visiteurs du site : ni panneau de gauche, ni outils */
+.ct-root.viewer > .ct-menu, .ct-root.viewer > .ct-tools, .ct-root.viewer > .ct-topt, .ct-root.viewer > .ct-dock { display: none !important; }
+.ct-wl { color: var(--ct-gold); border-bottom: 1px dotted var(--ct-gold); cursor: pointer; } .ct-wl:hover { color: #fff; border-bottom-style: solid; }
+.ct-sc .ct-st-ex label.chk { display: block; } .ct-sc .ct-st-ex label.chk input { margin-right: 6px; vertical-align: -2px; }
+.ct-win .ct-desc a.ct-wl, .ct-win .ct-fspec a.ct-wl { color: var(--ct-gold); }

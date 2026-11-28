@@ -35,7 +35,7 @@
     while (pend.size) { const k = pend.keys().next().value; pend.delete(k); setStatus("Enregistrement…", "busy"); try { await writeKey(k); failed = false; } catch (e) { failed = true; pend.set(k, 1); AT.errs.push("save " + k + ": " + (e?.code || e?.message || e)); setStatus("Enregistrement impossible, nouvel essai…", "bad"); await new Promise(r => setTimeout(r, 4000)); } }
     busy = false; if (!failed) setStatus("Enregistré " + WHERE(), "ok"); }
   const timers = new Map();
-  function schedule(k) { if (!(AT.db || IDB.db)) { setStatus("Rien n'est gardé : exporte avant de fermer", "bad"); return; } setStatus("Modifications en attente…", "busy"); clearTimeout(timers.get(k)); timers.set(k, setTimeout(() => { timers.delete(k); pend.set(k, 1); pump(); }, 1200)); }
+  function schedule(k) { if (AT.viewer) return; /* visiteur : rien n'est écrit */ if (!(AT.db || IDB.db)) { setStatus("Rien n'est gardé : exporte avant de fermer", "bad"); return; } setStatus("Modifications en attente…", "busy"); clearTimeout(timers.get(k)); timers.set(k, setTimeout(() => { timers.delete(k); pend.set(k, 1); pump(); }, 1200)); }
   AT.pending = () => !!(timers.size || pend.size || busy);
   AT.flush = async () => { for (const [k, t] of timers) { clearTimeout(t); pend.set(k, 1); } timers.clear(); await pump(); };
 
@@ -97,18 +97,21 @@
   AT.boot = async (opts = {}) => { const load = document.getElementById("at-load"); const say = t => { const p = load?.querySelector("p"); if (p) p.textContent = t; };
     try { AT.names = JSON.parse(localStorage.getItem(lsKey("names")) || "{}"); } catch (e) { AT.names = {}; }
     const use = async n => { try { return window.claude?.use ? await window.claude.use(n) : null; } catch (e) { return null; } };
-    AT.standalone = !window.claude?.use;
-    if (AT.standalone) { say("Ouverture du stockage de ce navigateur…");
+    AT.standalone = !window.claude?.use; AT.viewer = !!opts.viewer; /* visiteur : les cartes publiées, en mémoire, sans toucher au stockage de ce navigateur */
+    if (AT.viewer) { IDB.db = null; AT.db = null; }
+    else if (AT.standalone) { say("Ouverture du stockage de ce navigateur…");
       try { await IDB.open(); try { navigator.storage?.persist?.(); } catch (e) { /* facultatif */ }
         if ("serviceWorker" in navigator) { await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await Promise.race([new Promise(r => navigator.serviceWorker.addEventListener("controllerchange", r, { once: true })), new Promise(r => setTimeout(r, 3000))]); } else AT.errs.push("images : ce navigateur ne sait pas les servir");
         for (const a of await AT.images()) AT.names[a.id] = a.name; }
       catch (e) { AT.errs.push("idb " + (e?.message || e)); IDB.db = null; } }
     else { say("Connexion au stockage du site…"); [AT.db, AT.assets, AT.downloads] = await Promise.all([use("db"), use("assets"), use("downloads")]); }
-    if (AT.db || IDB.db) { say("Chargement de tes cartes…"); try { await Promise.race([loadAll(), new Promise((_, rej) => setTimeout(() => rej(new Error("Le stockage ne répond pas.")), 20000))]); setStatus("Cartes chargées", "ok"); } catch (e) { AT.errs.push("load " + (e?.code || e?.message || e)); AT.db = null; IDB.db = null; store.clear(); setStatus("Cartes illisibles : rien ne sera écrasé, recharge la page", "bad"); } }
+    if (AT.viewer) setStatus("");
+    else if (AT.db || IDB.db) { say("Chargement de tes cartes…"); try { await Promise.race([loadAll(), new Promise((_, rej) => setTimeout(() => rej(new Error("Le stockage ne répond pas.")), 20000))]); setStatus("Cartes chargées", "ok"); } catch (e) { AT.errs.push("load " + (e?.code || e?.message || e)); AT.db = null; IDB.db = null; store.clear(); setStatus("Cartes illisibles : rien ne sera écrasé, recharge la page", "bad"); } }
     else setStatus("Rien n'est gardé : exporte avant de fermer", "bad");
-    say("Ouverture de l'éditeur…"); const B = opts.bundle ? await import(opts.bundle) : null; /* vrai site : le module est regroupé en un seul fichier */ if (!B) await import("./mod/scripts/main.js"); Hooks.callAll("init"); Hooks.callAll("setup"); Hooks.callAll("ready");
-    const { TerraApp } = B || await import("./mod/scripts/view.js"); const app = AT.app = TerraApp.instance(); await app.render(true);
-    if (opts.seedEos && !heads.size) { try { const D = B?.data || await import("./mod/scripts/data.js"); if (!Object.keys(D.atlas().maps).length) { say("Préparation de la carte d'Eos…"); const I = B?.importers || await import("./mod/scripts/importers.js"); await I.importEos(D.saveAtlas, D.saveFeats); app.refreshAtlas?.(); } } catch (e) { AT.errs.push("eos " + (e?.message || e)); } }
+    say(AT.viewer ? "Ouverture des cartes…" : "Ouverture de l'éditeur…"); const B = opts.bundle ? await import(opts.bundle) : null; /* vrai site : le module est regroupé en un seul fichier */ if (!B) await import("./mod/scripts/main.js"); AT.site = B?.site || null; Hooks.callAll("init"); Hooks.callAll("setup"); Hooks.callAll("ready");
+    if (AT.viewer) { await B.site.loadPublished(opts.viewer); game.user.isGM = false; }
+    const { TerraApp } = B || await import("./mod/scripts/view.js"); const app = AT.app = TerraApp.instance(); await app.render(true); if (AT.viewer) app.el?.classList.add("viewer");
+    if (opts.seedEos && !AT.viewer && !heads.size) { try { const D = B?.data || await import("./mod/scripts/data.js"); if (!Object.keys(D.atlas().maps).length) { say("Préparation de la carte d'Eos…"); const I = B?.importers || await import("./mod/scripts/importers.js"); await I.importEos(D.saveAtlas, D.saveFeats); app.refreshAtlas?.(); } } catch (e) { AT.errs.push("eos " + (e?.message || e)); } }
     load?.remove(); AT.ready = true;
-    window.addEventListener("beforeunload", e => { if (pend.size || busy || timers.size) { AT.flush(); e.preventDefault(); e.returnValue = ""; } }); };
+    window.addEventListener("beforeunload", e => { if (AT.viewer) return; if (pend.size || busy || timers.size) { AT.flush(); e.preventDefault(); e.returnValue = ""; } }); };
 })();
