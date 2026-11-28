@@ -620,3 +620,10 @@
 .ct-root:has(.ct-rail.on) .ct-wins .ct-win[data-w="info"], .ct-root:has(.ct-rail.on) .ct-wins .ct-win[data-w="dinfo"] { right: 70px; }
 .ct-rail { top: 72px; right: 12px; }
 @media (max-width: 720px) { .ct-wins .ct-win[data-w="info"], .ct-wins .ct-win[data-w="dinfo"] { top: auto !important; right: 8px; bottom: 82px; max-height: 46%; } .ct-root:has(.ct-exbar.on) .ct-wins .ct-win[data-w="info"], .ct-root:has(.ct-exbar.on) .ct-wins .ct-win[data-w="dinfo"] { bottom: 138px; max-height: 44%; } }
+
+/* 3.5 : la liste des cartes, sous le titre */
+.ct-mapdd { right: auto; left: 0; width: 310px; max-height: min(62vh, 540px); overflow-y: auto; }
+.ct-mapdd .it { padding-left: calc(10px + var(--d, 0) * 18px); } .ct-mapdd .it:not([data-a]) { cursor: default; }
+.ct-more .pl { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ffd34d; padding: 6px 10px 4px; font-weight: 700; }
+.ct-more hr { border: none; border-top: 1px solid #3a3d4c; margin: 4px 6px; height: 0; width: auto; }
+.ct-more .it small { color: #c9ccda; font-size: 11px; font-weight: 600; flex: none; }
