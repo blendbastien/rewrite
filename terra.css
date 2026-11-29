@@ -669,3 +669,8 @@
 .ct-wl { color: var(--ct-gold); border-bottom: 1px dotted var(--ct-gold); cursor: pointer; } .ct-wl:hover { color: #fff; border-bottom-style: solid; }
 .ct-sc .ct-st-ex label.chk { display: block; } .ct-sc .ct-st-ex label.chk input { margin-right: 6px; vertical-align: -2px; }
 .ct-win .ct-desc a.ct-wl, .ct-win .ct-fspec a.ct-wl { color: var(--ct-gold); }
+/* 3.6 : outil Relief */
+.ct-st-tools { grid-template-columns: repeat(3, 1fr); }
+.ct-rl-types { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.ct-rl-types a { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--ct-bd); background: #23252e; color: #fff; cursor: pointer; font-size: 12.5px; font-weight: 600; } .ct-rl-types a > :first-child { color: var(--ct-gold); width: 16px; text-align: center; }
+.ct-rl-types a:hover { border-color: #8d93b8; } .ct-rl-types a.on { border-color: var(--ct-gold); background: linear-gradient(#5a4310, #33260a); }
